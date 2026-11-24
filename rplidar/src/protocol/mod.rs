@@ -2,13 +2,9 @@
 
 use bitter::{BitReader, LittleEndianReader};
 
-// TODO:
-// 	- Write async request/response function using embedded-io-async
-//  - Factor out into seperate library
-
 pub mod get_health;
 pub mod get_info;
-// pub mod get_lidar_conf; this api is annoying to impl ill do it later
+// pub mod get_lidar_conf; this api is annoying to impl and not super useful, it can be added later
 pub mod get_sample_rate;
 pub mod motor_speed_ctrl;
 pub mod reset;

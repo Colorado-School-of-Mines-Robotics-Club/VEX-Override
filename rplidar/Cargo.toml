@@ -9,6 +9,7 @@ bitter = { version = "0.9.1", default-features = false }
 # Efficient and safe struct casting
 bytemuck = { version = "1.25.2", default-features = false, features = ["derive", "min_const_generics", "must_cast"] }
 defmt = "1.2.0"
+embedded-io-async = { version = "0.7.0", features = ["defmt"] }
 
 [dev-dependencies]
 nannou = { version = "0.20.0" }

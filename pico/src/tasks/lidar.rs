@@ -3,7 +3,7 @@ use cobs::CobsEncoder;
 use defmt::{info, warn};
 use embassy_futures::select::{Either, select};
 use embassy_rp::uart::{Async, BufferedUartRx, UartTx};
-use embassy_time::{Duration, Timer};
+use embassy_time::{Duration, Timer, WithTimeout};
 use embedded_io_async::{BufRead as _, Read as _};
 
 use rplidar::protocol::{
@@ -62,12 +62,12 @@ async fn wait_response_descriptor(
 	};
 
 	// Return response descriptor or timeout after 1s
-	match select(Timer::after(Duration::from_secs(3)), fut).await {
-		Either::First(_) => {
+	match fut.with_timeout(Duration::from_secs(1)).await {
+		Ok(rd) => Some(rd),
+		Err(_) => {
 			warn!("Reading {} response descriptor timed out", kind);
 			None
 		}
-		Either::Second(rd) => Some(rd),
 	}
 }
 
